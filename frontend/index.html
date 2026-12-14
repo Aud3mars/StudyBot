@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyBot — учебный помощник для студентов">
+  <title>StudyBot — учебный помощник</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="auth-view" id="auth-view">
+      <div class="auth-brand">
+        <div class="brand-mark">S</div>
+        <span>StudyBot</span>
+      </div>
+      <div class="auth-card">
+        <div class="eyebrow">ТВОЙ УЧЕБНЫЙ ПОМОЩНИК</div>
+        <h1 id="auth-title">С возвращением!</h1>
+        <p class="muted" id="auth-subtitle">Войди, чтобы продолжить обучение вместе со StudyBot.</p>
+        <form id="auth-form" novalidate>
+          <label for="auth-email">Электронная почта</label>
+          <input id="auth-email" type="email" autocomplete="email" placeholder="name@example.com" required>
+          <label for="auth-password">Пароль</label>
+          <input id="auth-password" type="password" autocomplete="current-password" placeholder="Не менее 8 символов" required minlength="8">
+          <button class="primary-btn full-btn" id="auth-submit" type="submit">Войти</button>
+        </form>
+        <p class="auth-error" id="auth-error" role="alert"></p>
+        <p class="auth-switch"><span id="auth-switch-text">Впервые здесь?</span> <button type="button" class="text-btn" id="auth-switch">Создать аккаунт</button></p>
+      </div>
+    </section>
+
+    <section class="chat-view hidden" id="chat-view">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark">S</div>
+          <div><strong>StudyBot</strong><small>учебный помощник</small></div>
+        </div>
+        <div class="sidebar-profile">
+          <div class="sidebar-caption">ТВОЙ ПРОФИЛЬ</div>
+          <div class="profile-card">
+            <div class="profile-avatar" id="profile-avatar">У</div>
+            <div class="profile-info"><strong id="profile-email">Студент</strong></div>
+          </div>
+          <button class="logout-btn" id="logout-btn">↪ Выйти из аккаунта</button>
+        </div>
+      </aside>
+
+      <section class="chat-panel">
+        <header class="chat-topbar">
+          <div class="bot-heading">
+            <div class="bot-avatar"><img src="bot.png" alt="StudyBot"></div>
+            <div><h2>StudyBot</h2><p><span class="online-dot"></span> Готов помочь с учёбой</p></div>
+          </div>
+          <button class="clear-chat-btn" id="clear-chat-btn" type="button" title="Очистить чат" aria-label="Очистить чат"><span aria-hidden="true">↻</span> Очистить</button>
+        </header>
+
+        <div class="chat-content" id="chat-messages" aria-live="polite">
+          <div class="welcome-block" id="welcome-block">
+            <div class="welcome-icon"><img src="bot.png" alt="StudyBot"></div>
+            <div class="eyebrow">РАД ТЕБЯ ВИДЕТЬ</div>
+            <h1>Привет! Чем займёмся сегодня?</h1>
+            <p>Я помогу организовать учёбу, подготовиться к экзаменам и найти полезные способы обучения.</p>
+            <div class="suggestions">
+              <button class="suggestion" data-prompt="Как подготовиться к экзамену?"><span>✎</span><span><b>Подготовка к экзамену</b><small>Составим понятный план</small></span><i>↗</i></button>
+              <button class="suggestion" data-prompt="Как лучше запоминать информацию?"><span>◈</span><span><b>Запоминание информации</b><small>Полезные техники обучения</small></span><i>↗</i></button>
+              <button class="suggestion" data-prompt="Как перестать откладывать дела?"><span>◷</span><span><b>Борьба с прокрастинацией</b><small>Начни с небольшого шага</small></span><i>↗</i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="typing-wrap hidden" id="typing-indicator">
+          <div class="mini-avatar"><img src="bot.png" alt=""></div>
+          <div class="typing-bubble"><span></span><span></span><span></span><small>StudyBot печатает</small></div>
+        </div>
+
+        <form class="composer" id="chat-form">
+          <div class="composer-box">
+            <input id="user-input" type="text" maxlength="1000" placeholder="Напиши свой вопрос..." autocomplete="off" aria-label="Текст сообщения">
+            <button class="send-btn" id="send-button" type="submit" aria-label="Отправить сообщение">↑</button>
+          </div>
+          <div class="composer-hint"><span>Enter — отправить</span><span>StudyBot может ошибаться. Проверяй важную информацию.</span></div>
+        </form>
+      </section>
+    </section>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
